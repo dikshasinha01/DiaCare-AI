@@ -1,0 +1,460 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Prediction | DiaCare AI</title>
+
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+<link rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+
+<link rel="stylesheet"
+href="{{ url_for('static',filename='css/style.css') }}">
+
+</head>
+
+<body>
+
+<nav class="navbar navbar-expand-lg navbar-dark">
+
+<div class="container">
+
+<a class="navbar-brand" href="/">
+
+<i class="fa-solid fa-heart-pulse"></i>
+
+DiaCare AI
+
+</a>
+
+<div>
+
+<a href="/" class="btn btn-light">
+
+Dashboard
+
+</a>
+
+</div>
+
+</div>
+
+</nav>
+
+<div class="container mt-5">
+
+<div class="card">
+
+<h2 class="section-title text-center">
+
+<i class="fa-solid fa-stethoscope"></i>
+
+Diabetes Prediction
+
+</h2>
+
+<p class="text-center subtitle">
+
+Fill all health details correctly.
+
+</p>
+
+<hr class="my-4">
+
+<form action="/result" method="POST">
+
+<div class="alert alert-info shadow-sm rounded-3">
+
+    <i class="fa-solid fa-circle-info me-2"></i>
+
+    <strong>Before You Start:</strong><br>
+
+    Please enter your latest medical values. These results are for educational purposes only and are <strong>not a medical diagnosis.</strong>
+
+</div>
+
+<div class="row">
+
+<div class="col-md-6 mb-4">
+
+<label class="fw-bold">
+
+<i class="fa-solid fa-person text-primary me-2"></i>
+
+Gender
+
+</label>
+
+<select
+
+class="form-select"
+
+id="gender"
+
+name="gender"
+
+onchange="togglePregnancy()"
+
+required>
+
+<option value="">Select Gender</option>
+
+<option>Male</option>
+
+<option>Female</option>
+
+</select>
+
+</div>
+
+<div
+
+class="col-md-6 mb-4"
+
+id="pregnancyBlock">
+
+<label class="fw-bold">
+
+<i class="fa-solid fa-baby text-warning me-2"></i>
+
+Pregnancies
+
+</label>
+
+
+<input
+type="number"
+class="form-select"
+name="pregnancies"
+placeholder="0"
+value="0"
+min="0"
+max="20"
+required
+>
+
+<small class="text-muted">
+
+ⓘ Number of pregnancies (Female only)
+
+</small>
+
+</div>
+
+</div>
+
+<div class="row">
+
+<div class="col-md-6 mb-4">
+
+<label class="fw-bold">
+
+<i class="fa-solid fa-droplet text-danger me-2"></i>
+
+Glucose (mg/dL)
+
+</label>
+
+<input
+type="number"
+class="form-select"
+name="glucose"
+placeholder="e.g. 95"
+min="40"
+max="300"
+required>
+
+<small class="text-muted">
+
+ⓘ Normal : 70–140 mg/dL
+
+</small>
+
+</div>
+
+<div class="col-md-6 mb-4">
+
+<label class="fw-bold">
+
+<i class="fa-solid fa-heart-pulse text-danger me-2"></i>
+
+Blood Pressure (mmHg)
+
+</label>
+
+<input
+type="number"
+class="form-select"
+name="blood_pressure"
+placeholder="e.g. 80"
+min="30"
+max="200"
+required>
+
+<small class="text-muted">
+
+ⓘ Normal : 80–120 mmHg
+
+</small>
+
+</div>
+
+</div>
+
+<div class="row">
+
+<div class="col-md-6 mb-4">
+
+<label class="fw-bold">
+
+<i class="fa-solid fa-ruler text-info me-2"></i>
+
+Skin Thickness
+
+</label>
+
+<input
+type="number"
+class="form-select"
+name="skin_thickness"
+placeholder="e.g. 20"
+min="0"
+max="100"
+required>
+
+<small class="text-muted">
+
+ⓘ Typical : 10–50 mm
+
+</small>
+
+</div>
+
+<div class="col-md-6 mb-4">
+
+<label class="fw-bold">
+
+<i class="fa-solid fa-syringe text-success me-2"></i>
+
+Insulin (μU/mL)
+
+</label>
+
+<input
+type="number"
+class="form-select"
+name="insulin"
+placeholder="e.g. 80"
+min="0"
+max="900"
+required>
+
+<small class="text-muted">
+
+ⓘ Normal : 16–166 μU/mL
+
+</small>
+
+</div>
+
+</div>
+
+<div class="row">
+
+<div class="col-md-6 mb-4">
+
+<label class="fw-bold">
+
+<i class="fa-solid fa-weight-scale text-warning me-2"></i>
+
+BMI
+
+</label>
+
+<input
+type="number"
+step="0.1"
+class="form-select"
+name="bmi"
+placeholder="e.g. 23.5"
+min="10"
+max="70"
+required>
+
+<small class="text-muted">
+
+ⓘ Healthy : 18.5–24.9
+
+</small>
+
+</div>
+
+<div class="col-md-6 mb-4">
+
+<label class="fw-bold">
+
+<i class="fa-solid fa-dna text-primary me-2"></i>
+
+Diabetes Pedigree Function
+
+</label>
+
+<input
+type="number"
+step="0.001"
+class="form-select"
+name="dpf"
+placeholder="e.g. 0.627"
+min="0"
+max="3"
+required>
+
+<small class="text-muted">
+
+ⓘ Usually : 0.08–2.50
+
+</small>
+
+</div>
+
+</div>
+
+<div class="row">
+
+<div class="col-md-6 mb-4">
+
+<label class="fw-bold">
+
+<i class="fa-solid fa-cake-candles text-danger me-2"></i>
+
+Age
+
+</label>
+
+<input
+type="number"
+class="form-select"
+name="age"
+placeholder="e.g. 35"
+min="1"
+max="120"
+required>
+
+<small class="text-muted">
+
+ⓘ Recommended : 21–80 Years
+
+</small>
+
+</div>
+
+<div class="col-md-6">
+
+<label class="fw-bold">
+
+<i class="fa-solid fa-person-running text-success me-2"></i>
+
+Lifestyle
+
+</label>
+
+<select
+
+class="form-select"
+
+name="exercise">
+
+<option>Daily Exercise</option>
+
+<option>Weekly Exercise</option>
+
+<option>Rarely Exercise</option>
+
+</select>
+
+<small class="text-muted">
+
+ⓘ Used for recommendations.
+
+</small>
+
+</div>
+
+</div>
+
+<div class="text-center mt-5">
+
+
+    <button
+type="submit"
+class="btn btn-success btn-lg px-5 py-3 rounded-pill shadow">
+
+<i class="fa-solid fa-magnifying-glass-chart me-2"></i>
+
+Predict Diabetes
+
+</button>
+
+    <div class="mt-3">
+
+        <small class="text-muted">
+
+            <i class="fa-solid fa-lock me-1"></i>
+
+            Your health information is securely processed and is not shared with anyone.
+
+        </small>
+
+    </div>
+
+</div>
+
+</div>
+
+</form>
+
+</div>
+
+</div>
+
+<script>
+
+function togglePregnancy(){
+
+    let gender = document.getElementById("gender").value;
+
+    let block = document.getElementById("pregnancyBlock");
+
+    let pregnancy = document.querySelector('input[name="pregnancies"]');
+
+    if(gender === "Male"){
+
+        block.style.display = "none";
+
+        pregnancy.value = 0;
+
+        pregnancy.removeAttribute("required");
+
+    }
+    else{
+
+        block.style.display = "block";
+
+        pregnancy.setAttribute("required", true);
+
+    }
+
+}
+
+window.onload = togglePregnancy;
+
+</script>
+</body>
+
+</html>
